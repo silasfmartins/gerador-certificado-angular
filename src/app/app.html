@@ -1,4 +1,10 @@
+<button type="button" class="pular" (click)="conteudo.focus()">Pular para o conteúdo</button>
 <app-navbar></app-navbar>
 <app-base-ui>
-  <router-outlet></router-outlet>
+  <main #conteudo tabindex="-1">
+    @if (certificadoService.erro()) {
+      <p role="alert" class="alert alert-danger">{{ certificadoService.erro() }}</p>
+    }
+    <router-outlet></router-outlet>
+  </main>
 </app-base-ui>

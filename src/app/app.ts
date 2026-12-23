@@ -14,10 +14,9 @@ export class App implements OnInit {
 	protected readonly title = signal("gerador-certificado");
 	protected readonly exibeNavbar:boolean = false;
 
-	constructor(private certificadoService: CertificadoService) {}
+	constructor(protected certificadoService: CertificadoService) {}
 
 	ngOnInit(): void {
-		const certificados = localStorage.getItem('certificados')
-		this.certificadoService.certificados = certificados ? JSON.parse(certificados) : []
+		this.certificadoService.carregar();
 	}
 }

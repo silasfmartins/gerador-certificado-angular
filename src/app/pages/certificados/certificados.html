@@ -17,8 +17,20 @@
 
   @if(certificados.length > 0) {
     <div class="list-certificates w-100">
-      @for(certificado of certificados; track $index) {
+      <label for="busca" class="form-label">Buscar por aluno, atividade ou data</label>
+      <div class="d-flex align-items-center mb-3">
+        <input id="busca" type="search" class="form-control" #campo [value]="busca()"
+               (input)="busca.set(campo.value)" placeholder="Ex. João, Excel ou 2026">
+        @if (busca()) {
+          <button type="button" class="limpar" (click)="busca.set(''); campo.focus()">Limpar</button>
+        }
+      </div>
+      @let lista = resultados;
+      <p role="status">{{ lista.length }} de {{ certificados.length }} na lista</p>
+      @for(certificado of lista; track certificado.id) {
         <app-item-certificado [nomeAluno]="certificado.nome" [dataEmissao]="certificado.dataEmissao" [id]="certificado.id"></app-item-certificado>
+      } @empty {
+        <p>Nenhum certificado encontrado. Tente outro nome ou atividade.</p>
       }
     </div>
   }

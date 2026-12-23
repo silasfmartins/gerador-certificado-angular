@@ -1,12 +1,19 @@
 <div class="d-flex flex-column align-items-center">
-  <div routerLink="/" class="d-flex justify-content-between menu-certificado w-100">
-    <li class="d-flex align-items-center btn-voltar">
+  <div class="d-flex justify-content-between menu-certificado w-100">
+    <a routerLink="/" class="d-flex align-items-center btn-voltar">
       <i class="ph ph-arrow-left"></i>
       <p class="m-0">Voltar</p>
-    </li>
-    <app-secondary-button (click)="downloadCertificado()" phClass="ph ph-download-simple" textoBotao="Download"></app-secondary-button>
+    </a>
+    <app-secondary-button [disabled]="!certificado || baixando()" (click)="downloadCertificado()" phClass="ph ph-download-simple" [textoBotao]="baixando() ? 'Gerando imagem…' : 'Baixar PNG'"></app-secondary-button>
   </div>
+  @if (erroDownload()) {
+    <p role="alert">Não foi possível gerar a imagem. Tente baixar novamente.</p>
+  }
+  @if (!certificado) {
+    <p role="status">Certificado não encontrado neste navegador. Volte à lista para conferir o histórico.</p>
+  }
   @if(certificado) {
+    <section class="previa" tabindex="0" aria-label="Prévia do certificado">
     <div #certificadoContainer class="certificado d-flex justify-content-center align-items-center">
       <img src="certificate/certificate_ribbon.png" alt="ícone de medalha" class="icone-medalha">
       <div class="conteudo-certificado">
@@ -25,5 +32,6 @@
         <p class="data-emissao">Emitido em: {{certificado.dataEmissao}}</p>
       </div>
     </div>
+    </section>
   }
 </div>

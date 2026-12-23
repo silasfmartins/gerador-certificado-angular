@@ -32,14 +32,14 @@ export class CertificadoForm {
   }
 
   formValido() {
-    return this.certificado.atividades.length > 0 && this.certificado.nome.length > 0;
+    return this.certificado.atividades.length > 0 && this.certificado.nome.trim().length > 0;
   }
 
   adicionarAtividade() {
-    if (this.atividade.length == 0) {
+    if (!this.atividade.trim()) {
       return
     }
-    this.certificado.atividades.push(this.atividade);
+    this.certificado.atividades.push(this.atividade.trim());
     this.atividade = '';
   }
 
@@ -53,7 +53,8 @@ export class CertificadoForm {
     }
     this.certificado.dataEmissao = this.dataAtual();
     this.certificado.id = uuidv4()
-    this.certificadoSevice.adicionarCertificado(this.certificado)
+    this.certificado.nome = this.certificado.nome.trim();
+    if (!this.certificadoSevice.adicionarCertificado(this.certificado)) return;
     this.route.navigate(['/certificados', this.certificado.id])
     // this.certificado = this.estadoInicialCertificado();
     // this.form.resetForm()

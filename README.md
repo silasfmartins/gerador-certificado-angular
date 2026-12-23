@@ -1,59 +1,76 @@
-# GeradorCertificado
+# Gerador de Certificados
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+Aplicacao web desenvolvida em Angular para gerar certificados personalizados de conclusao. O usuario informa o nome do aluno, adiciona uma ou mais atividades realizadas e o sistema cria um certificado com data de emissao, permitindo visualizar o resultado e baixar a imagem em formato PNG.
 
-## Development server
+## Resumo do projeto
 
-To start a local development server, run:
+O projeto funciona como um gerador simples de certificados digitais. Ele possui uma tela inicial com a lista de certificados gerados, um formulario para criacao de novos certificados e uma pagina de visualizacao individual do certificado. Os dados sao mantidos no servico da aplicacao e tambem salvos no `localStorage` quando um novo certificado e criado.
 
-```bash
-ng serve
-```
+## Funcionalidades
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Cadastro de certificado com nome do aluno e lista de atividades.
+- Validacao basica para impedir a geracao sem nome ou atividades.
+- Listagem dos certificados gerados.
+- Visualizacao do certificado em layout personalizado.
+- Download do certificado como imagem PNG usando `html2canvas`.
+- Identificacao unica de cada certificado com `uuid`.
 
-## Code scaffolding
+## Tecnologias utilizadas
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 21
+- TypeScript
+- Bootstrap 5
+- Tailwind CSS
+- html2canvas
+- uuid
+- Vitest
 
-```bash
-ng generate component component-name
-```
+## Rotas principais
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- `/`: lista os certificados gerados.
+- `/certificados/novo`: formulario para gerar um novo certificado.
+- `/certificados/:id`: visualizacao e download de um certificado especifico.
 
-```bash
-ng generate --help
-```
+## Como executar
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Instale as dependencias:
 
 ```bash
-ng test
+npm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Inicie o servidor de desenvolvimento:
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Acesse a aplicacao em:
 
-## Additional Resources
+```text
+http://localhost:4200/
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Scripts disponiveis
+
+```bash
+npm start
+```
+
+Executa o projeto em ambiente de desenvolvimento.
+
+```bash
+npm run build
+```
+
+Gera a versao de producao na pasta `dist/`.
+
+```bash
+npm test
+```
+
+Executa os testes configurados no projeto.
+
+## Deploy
+
+O projeto possui configuracao para deploy na Netlify pelo arquivo `netlify.toml`, com build de producao e publicacao da pasta `dist/gerador-certificado/browser`.

@@ -39,3 +39,11 @@
 .list-certificates {
   max-width: 672px;
 }
+
+.limpar {
+  border: 0;
+  background: transparent;
+  color: #1742a0;
+  padding: 12px;
+  text-decoration: underline;
+}

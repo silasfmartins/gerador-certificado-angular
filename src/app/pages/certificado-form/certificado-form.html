@@ -7,7 +7,7 @@
     <h2 class="card-title">Novo certificado</h2>
     <div class="mb-3 custom-input-group">
       <label [ngClass]="{'text-danger-label' : campoInvalido(nomeRef)}" for="nome" class="form-label">Nome</label>
-      <input [(ngModel)]="certificado.nome" name="nome" #nomeRef="ngModel" max-length="150" required id="nome" type="text" class="form-control custom-input" placeholder="Nome do aluno">
+      <input [(ngModel)]="certificado.nome" name="nome" #nomeRef="ngModel" maxlength="150" required id="nome" type="text" class="form-control custom-input" placeholder="Nome do aluno">
       @if (campoInvalido(nomeRef)) {
         <div class="error-message d-flex align-items-center">
           <i class="ph ph-warning-circle"></i>
@@ -18,11 +18,11 @@
     <div class="mb-3 d-flex align-items-center custom-input-group">
       <div class="flex-grow-1 me-2">
         <label for="atividade" class="form-label">Atividade</label>
-        <input #atividadeRef="ngModel" name="atividade" max-length="50" required [(ngModel)]="atividade" id="atividade" type="text" class="form-control custom-input" placeholder="Atividade exercida">
+        <input #atividadeRef="ngModel" name="atividade" maxlength="50" required [(ngModel)]="atividade" id="atividade" type="text" class="form-control custom-input" placeholder="Atividade exercida">
       </div>
       <app-secondary-button
         (click)="adicionarAtividade()"
-        [disabled]="!atividade || atividade.length == 0"
+        [disabled]="!atividade.trim()"
         textoBotao="Adicionar"
         phClass="ph ph-plus">
       </app-secondary-button>
@@ -33,9 +33,9 @@
         @for (atividade of certificado.atividades; track $index) {
           <div class="item">
             <span class="item-text">{{atividade}}</span>
-            <div (click)="excluirAtividade($index)" class="remove-btn">
+            <button type="button" (click)="excluirAtividade($index)" class="remove-btn" [attr.aria-label]="'Excluir ' + atividade">
               <i class="ph-bold ph-x"></i>
-            </div>
+            </button>
           </div>
           @if ($index + 1 != certificado.atividades.length) {
             <hr>
