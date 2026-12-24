@@ -9,8 +9,11 @@ jobs:
   arquivos:
     timeout-minutes: 12
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Verificar arquivos de ambiente
         working-directory: .
         shell: bash
